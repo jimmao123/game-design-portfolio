@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1026" height="802" font-family="WenQuanYi Zen Hei, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="26" font-size="20" font-weight="bold">RE9 Rhodes Hill 疗养中心 B1 地下室（示意描摹，非原图）</text>
+<g transform="translate(40,50) scale(1.4)">
+<polygon points="48,50 123,50 123,20 193,20 193,66 228,66 228,96 205,96 205,126 124,126 124,100 48,100" fill="#f3efe6" stroke="#333" stroke-width="0.71"/>
+<polygon points="41,100 124,100 124,126 125,126 125,228 86,228 86,317 54,317 54,228 23,228 23,203 41,203" fill="#f3efe6" stroke="#333" stroke-width="0.71"/>
+<polygon points="42,317 114,317 114,307 157,307 157,337 162,337 162,413 87,413 87,422 42,422" fill="#8fd18f" stroke="#333" stroke-width="0.71"/>
+<polygon points="0,359 41,359 41,408 0,408" fill="#f3efe6" stroke="#333" stroke-width="0.71"/>
+<polygon points="157,314 238,314 238,378 277,378 277,285 323,285 323,305 299,305 299,400 218,400 218,334 157,334" fill="#f3efe6" stroke="#333" stroke-width="0.71"/>
+<polygon points="162,385 195,385 195,362 218,362 218,373 265,373 265,312 277,312 277,378 238,378 238,373 218,373 218,400 299,400 299,312 306,312 306,350 307,350 307,417 271,417 271,408 224,408 224,417 187,417 187,407 162,407" fill="#dcdcdc" stroke="#333" stroke-width="0.71"/>
+<polygon points="175,450 195,450 195,417 215,417 215,450 280,450 280,417 300,417 300,470 267,470 267,480 246,480 246,470 175,470" fill="#dcdcdc" stroke="#333" stroke-width="0.71"/>
+<polygon points="307,226 337,226 337,234 369,234 369,246 387,261 397,282 398,302 394,317 387,329 371,343 350,350 306,350 306,305 323,305 323,285 306,285 306,242 307,242" fill="#f3efe6" stroke="#333" stroke-width="0.71"/>
+<polygon points="103,50 103,0 221,0 221,30 204,30 204,17 120,17 120,50" fill="#dcdcdc" stroke="#333" stroke-width="0.71"/>
+<polygon points="205,96 228,96 228,169 300,169 300,191 205,191" fill="#dcdcdc" stroke="#333" stroke-width="0.71"/>
+<polygon points="200,30 278,30 278,89 228,89 228,66 200,66" fill="#f3efe6" stroke="#333" stroke-width="0.71"/>
+<polygon points="300,156 321,156 321,125 384,125 384,235 369,235 369,234 337,234 337,226 321,226 321,203 300,203" fill="#f3efe6" stroke="#333" stroke-width="0.71"/>
+<polygon points="278,24 305,24 305,64 306,64 306,37 485,37 485,66 491,66 491,49 516,49 516,89 486,89 486,116 379,116 379,125 343,125 343,116 306,116 306,89 278,89" fill="#f3efe6" stroke="#333" stroke-width="0.71"/>
+<polygon points="438,125 478,125 478,116 486,116 486,103 577,103 577,179 561,179 561,189 513,189 513,182 491,182 491,187 438,187" fill="#f3efe6" stroke="#333" stroke-width="0.71"/>
+<polygon points="384,125 437,125 437,186 384,186" fill="#8fd18f" stroke="#333" stroke-width="0.71"/>
+<polygon points="384,187 491,187 491,182 513,182 513,189 561,189 561,215 441,215 441,235 384,235" fill="#dcdcdc" stroke="#333" stroke-width="0.71"/>
+<polygon points="484,215 561,215 561,231 562,231 562,236 595,236 595,287 484,287" fill="#f3efe6" stroke="#333" stroke-width="0.71"/>
+<polygon points="561,179 577,179 577,182 580,182 580,78 564,78 564,56 563,56 563,47 587,45 602,42 607,42 632,49 650,65 653,83 653,96 652,99 676,113 673,131 658,136 654,136 638,124 627,108 627,79 616,70 602,70 602,173 607,173 607,182 619,182 619,191 638,191 638,213 619,213 619,221 607,221 607,231 561,231" fill="#8fb8e8" stroke="#333" stroke-width="0.71"/>
+<polygon points="525,56 564,56 564,78 577,78 577,103 525,103" fill="#f3efe6" stroke="#333" stroke-width="0.71"/>
+<line x1="236" y1="159" x2="142" y2="75" stroke="#2c7fb8" stroke-width="1.14" opacity="0.75"/>
+<line x1="236" y1="159" x2="348" y2="179" stroke="#c0392b" stroke-width="1.14" opacity="0.75" stroke-dasharray="4,3"/>
+<text x="292" y="169" font-size="5.7" fill="#c0392b" text-anchor="middle">接头插件Joint Plug</text>
+<line x1="511" y1="147" x2="461" y2="205" stroke="#c0392b" stroke-width="1.14" opacity="0.75" stroke-dasharray="4,3"/>
+<text x="486" y="176" font-size="5.7" fill="#c0392b" text-anchor="middle">接头插件</text>
+<line x1="511" y1="147" x2="548" y2="81" stroke="#2c7fb8" stroke-width="1.14" opacity="0.75"/>
+<line x1="536" y1="253" x2="461" y2="205" stroke="#c0392b" stroke-width="1.14" opacity="0.75" stroke-dasharray="4,3"/>
+<text x="498" y="229" font-size="5.7" fill="#c0392b" text-anchor="middle">接头插件</text>
+<line x1="461" y1="205" x2="606" y2="133" stroke="#2c7fb8" stroke-width="1.14" opacity="0.75"/>
+<line x1="461" y1="205" x2="348" y2="179" stroke="#2c7fb8" stroke-width="1.14" opacity="0.75"/>
+<line x1="461" y1="205" x2="410" y2="156" stroke="#2c7fb8" stroke-width="1.14" opacity="0.75"/>
+<line x1="253" y1="345" x2="347" y2="291" stroke="#2c7fb8" stroke-width="1.14" opacity="0.75"/>
+<line x1="347" y1="291" x2="348" y2="179" stroke="#2c7fb8" stroke-width="1.14" opacity="0.75"/>
+<line x1="347" y1="291" x2="242" y2="383" stroke="#c0392b" stroke-width="1.14" opacity="0.75" stroke-dasharray="4,3"/>
+<text x="294" y="337" font-size="5.7" fill="#c0392b" text-anchor="middle">两个接头插件</text>
+<line x1="142" y1="75" x2="79" y2="188" stroke="#c0392b" stroke-width="1.14" opacity="0.75" stroke-dasharray="4,3"/>
+<text x="110" y="132" font-size="5.7" fill="#c0392b" text-anchor="middle">接头插件</text>
+<line x1="142" y1="75" x2="156" y2="15" stroke="#2c7fb8" stroke-width="1.14" opacity="0.75"/>
+<line x1="606" y1="133" x2="548" y2="81" stroke="#c0392b" stroke-width="1.14" opacity="0.75" stroke-dasharray="4,3"/>
+<text x="577" y="107" font-size="5.7" fill="#c0392b" text-anchor="middle">接头插件</text>
+<line x1="348" y1="179" x2="391" y2="75" stroke="#2c7fb8" stroke-width="1.14" opacity="0.75"/>
+<line x1="391" y1="75" x2="243" y2="57" stroke="#c0392b" stroke-width="1.14" opacity="0.75" stroke-dasharray="4,3"/>
+<text x="317" y="66" font-size="5.7" fill="#c0392b" text-anchor="middle">接头插件</text>
+<line x1="79" y1="188" x2="101" y2="365" stroke="#2c7fb8" stroke-width="1.14" opacity="0.75"/>
+<line x1="101" y1="365" x2="20" y2="384" stroke="#c0392b" stroke-width="1.14" opacity="0.75" stroke-dasharray="4,3"/>
+<text x="61" y="374" font-size="5.7" fill="#c0392b" text-anchor="middle">接头插件</text>
+<line x1="101" y1="365" x2="242" y2="383" stroke="#c0392b" stroke-width="1.14" opacity="0.75" stroke-dasharray="4,3"/>
+<text x="172" y="374" font-size="5.7" fill="#c0392b" text-anchor="middle">接头插件</text>
+<line x1="156" y1="15" x2="243" y2="57" stroke="#2c7fb8" stroke-width="1.14" opacity="0.75"/>
+<line x1="242" y1="383" x2="242" y2="452" stroke="#2c7fb8" stroke-width="1.14" opacity="0.75"/>
+<text x="142" y="75" font-size="6.4" text-anchor="middle" font-weight="bold">工程仓库</text>
+<text x="142" y="82" font-size="4.6" text-anchor="middle" fill="#555">Construction Storage</text>
+<text x="79" y="188" font-size="6.4" text-anchor="middle" font-weight="bold">检验间</text>
+<text x="79" y="194" font-size="4.6" text-anchor="middle" fill="#555">Inspection</text>
+<text x="101" y="365" font-size="6.4" text-anchor="middle" font-weight="bold">处理间</text>
+<text x="101" y="372" font-size="4.6" text-anchor="middle" fill="#555">Processing</text>
+<text x="20" y="384" font-size="6.4" text-anchor="middle" font-weight="bold">处理办公室</text>
+<text x="20" y="390" font-size="4.6" text-anchor="middle" fill="#555">Processing Office</text>
+<text x="253" y="345" font-size="6.4" text-anchor="middle" font-weight="bold">收集管道</text>
+<text x="253" y="352" font-size="4.6" text-anchor="middle" fill="#555">Collection Pipe</text>
+<text x="242" y="383" font-size="6.4" text-anchor="middle" font-weight="bold">通风通道</text>
+<text x="242" y="389" font-size="4.6" text-anchor="middle" fill="#555">Ventilation Passage</text>
+<text x="242" y="452" font-size="6.4" text-anchor="middle" font-weight="bold">通风隧道</text>
+<text x="242" y="459" font-size="4.6" text-anchor="middle" fill="#555">Ventilation Tunnel</text>
+<text x="347" y="291" font-size="6.4" text-anchor="middle" font-weight="bold">收集池</text>
+<text x="347" y="297" font-size="4.6" text-anchor="middle" fill="#555">Collection Pool</text>
+<text x="156" y="15" font-size="6.4" text-anchor="middle" font-weight="bold">维修通道</text>
+<text x="156" y="21" font-size="4.6" text-anchor="middle" fill="#555">Service Passage</text>
+<text x="236" y="159" font-size="6.4" text-anchor="middle" font-weight="bold">L形通道</text>
+<text x="236" y="165" font-size="4.6" text-anchor="middle" fill="#555">'L' Passage</text>
+<text x="243" y="57" font-size="6.4" text-anchor="middle" font-weight="bold">工作间</text>
+<text x="243" y="63" font-size="4.6" text-anchor="middle" fill="#555">Workshop</text>
+<text x="348" y="179" font-size="6.4" text-anchor="middle" font-weight="bold">焚化炉</text>
+<text x="348" y="185" font-size="4.6" text-anchor="middle" fill="#555">Furnace</text>
+<text x="391" y="75" font-size="6.4" text-anchor="middle" font-weight="bold">拘禁牢房</text>
+<text x="391" y="81" font-size="4.6" text-anchor="middle" fill="#555">Holding Cells</text>
+<text x="511" y="147" font-size="6.4" text-anchor="middle" font-weight="bold">锅炉房</text>
+<text x="511" y="154" font-size="4.6" text-anchor="middle" fill="#555">Boiler Room</text>
+<text x="410" y="156" font-size="6.4" text-anchor="middle" font-weight="bold">安保室(存档)</text>
+<text x="410" y="162" font-size="4.6" text-anchor="middle" fill="#555">Security Room</text>
+<text x="461" y="205" font-size="6.4" text-anchor="middle" font-weight="bold">中央通道</text>
+<text x="461" y="212" font-size="4.6" text-anchor="middle" fill="#555">Central Passage</text>
+<text x="536" y="253" font-size="6.4" text-anchor="middle" font-weight="bold">宿舍</text>
+<text x="536" y="260" font-size="4.6" text-anchor="middle" fill="#555">Bunkroom</text>
+<text x="606" y="133" font-size="6.4" text-anchor="middle" font-weight="bold">电梯通道</text>
+<text x="606" y="139" font-size="4.6" text-anchor="middle" fill="#555">Elevator Passage</text>
+<text x="548" y="81" font-size="6.4" text-anchor="middle" font-weight="bold">燃料库</text>
+<text x="548" y="88" font-size="4.6" text-anchor="middle" fill="#555">Fuel Storage</text>
+<g transform="translate(5,468)"><rect width="91" height="4" fill="black"/><text y="-3" font-size="5.7">10 m（估算，约 0.11 m/px）</text></g>
+</g>
+<rect x="40" y="773" width="14" height="14" fill="#f4c542" stroke="#333"/><text x="58" y="784" font-size="12">中央枢纽</text>
+<rect x="160" y="773" width="14" height="14" fill="#8fd18f" stroke="#333"/><text x="178" y="784" font-size="12">存档/安全屋</text>
+<rect x="280" y="773" width="14" height="14" fill="#8fb8e8" stroke="#333"/><text x="298" y="784" font-size="12">楼梯/电梯</text>
+<rect x="400" y="773" width="14" height="14" fill="#dcdcdc" stroke="#333"/><text x="418" y="784" font-size="12">走廊</text>
+<rect x="520" y="773" width="14" height="14" fill="#f3efe6" stroke="#333"/><text x="538" y="784" font-size="12">房间</text>
+<text x="640" y="784" font-size="12"><tspan fill="#2c7fb8">— 通行</tspan>  <tspan fill="#c0392b">- - 上锁/门控</tspan>  北=上</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxY2MyMjUwZi1iYjU1LTQ3MzktYmY3NC0yYTYzYjBkOTQ5NDUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaK9z0aPrHqrx3lrraOscehEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplYmE3NWFiMy1iODliLTRkNmQtODA2Yy1kNWE0MzEyMzFjN2VscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNobuZnt05L9NCHfYt/FnfQ/QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggwCnEv6Bi+BxaRByZF3B1lODnJI1JVfHjIGBZ0SWQz/WkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaArL0WT+imhTc341i+0LCkMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILCPYJb9d6PKn7VOL5qnLIqeDQOqeM0jWMyKuVGFsBbdZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSuSZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFjYzIyNTBmLWJiNTUtNDczOS1iZjc0LTJhNjNiMGQ5NDk0NS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjJlNWE1NDcyLWJhNmEtNGM3MS1iZWQwLTZhMDY4NGFlNjRkY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDAKcS/oGL4HFpEHJkXcHWU4OckjUlV8eMgYFnRJZDP9aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggivqt7SdwJl6DFYIYBELNiM9WkbTP/TZbSWUltgApqiCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggRoGkNrMifFSYjCjvSzG75r/r49zmkpGjoX+p6ZNGRyl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQA6SgHDGZdSLGTTigfVPgXCJOBf+NWZNxLuD2YoLQln1EEM1fxlRAvc5WgTXXXNaCfsiIZFUU02A3rA1tXRYyHE=</c2pa:manifest></metadata></svg>
