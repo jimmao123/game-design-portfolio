@@ -1,0 +1,2 @@
+Mannequiny by GDQuest and contributors (https://www.gdquest.com/), CC-BY 4.0
+https://github.com/GDQuest/godot-3d-mannequin
