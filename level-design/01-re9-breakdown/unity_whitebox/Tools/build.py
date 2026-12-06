@@ -6,10 +6,9 @@ from shapely import affinity
 import mapbox_earcut as earcut
 
 import os
-# 默认读取仓库里的 ../../data/，也可用环境变量 RE9_DATA 指定数据目录
-SRC=os.environ.get('RE9_DATA', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data'))+os.sep
+SRC=os.environ.get('RE9_SRC', os.path.join(os.path.dirname(os.path.abspath(__file__)),'src'))+'/'
 OUT=sys.argv[1] if len(sys.argv)>1 else 'care_center_whitebox.json'
-D=json.load(open(SRC+'care_center_layout.json',encoding='utf-8'))
+D=json.load(open(SRC+'care_center_layout.json'))
 F=D['floors']
 OVR=json.load(open('overrides.json')) if __import__('os').path.exists('overrides.json') else {}
 
@@ -160,14 +159,36 @@ for (f,ra,rb,lock,lc,label) in pairs:
     w=max(cand,key=lambda w:unit(w['a'],w['b'])[1])
     (u,L)=unit(w['a'],w['b'])
     t=ov.get('t',0.5)  # fraction along wall
-    if L<width+0.2: width=max(0.8,L-0.2)
+    if 'center' in ov:
+        cc=ov['center']; u=tuple(ov.get('dir',u)); ul=math.hypot(*u); u=(u[0]/ul,u[1]/ul)
+        doors.append({'floor':f,'rooms':[ra,rb],'lock':lock,'lockCat':lc,'width':round(width,2),'center':list(cc),'dir':[u[0],u[1]],'key':key,'label':label,'_w':None,'_c':0})
+        continue
+    if L<width+0.2:
+        # shared wall too short (rooms traced with a gap or only touching at a corner):
+        # place the door on the band where both rooms come within 0.5 m of each other
+        pa,pb=rooms[(f,ra)]['poly'],rooms[(f,rb)]['poly']
+        z=pa.buffer(0.5,join_style=2).intersection(pb.buffer(0.5,join_style=2))
+        if not z.is_empty and z.area>0.05:
+            if z.geom_type!='Polygon': z=max(z.geoms,key=lambda g:g.area)
+            cs,e0,e1=obb(z) if 'obb' in globals() else (None,None,None)
+            r=z.minimum_rotated_rectangle; rc=list(r.exterior.coords)[:4]
+            e0=(rc[1][0]-rc[0][0],rc[1][1]-rc[0][1]); e1=(rc[2][0]-rc[1][0],rc[2][1]-rc[1][1])
+            le=e0 if math.hypot(*e0)>=math.hypot(*e1) else e1; ll=math.hypot(*le)
+            if ll>=0.9:
+                cz=z.centroid; uu=(le[0]/ll,le[1]/ll)
+                width=min(width,max(0.9,ll-0.3))
+                doors.append({'floor':f,'rooms':[ra,rb],'lock':lock,'lockCat':lc,'width':round(width,2),'center':[cz.x,cz.y],'dir':[uu[0],uu[1]],'key':key,'label':label,'_w':None,'_c':0,'_band':True})
+                continue
+        width=max(0.8,L-0.2)
     c=t*L; c=min(max(c,width/2+0.1),L-width/2-0.1)
     doors.append({'floor':f,'rooms':[ra,rb],'lock':lock,'lockCat':lc,'width':round(width,2),
                   'center':[w['a'][0]+u[0]*c,w['a'][1]+u[1]*c],'dir':[u[0],u[1]],'key':key,'label':label,'_w':w,'_c':c})
 
 # cut door gaps from walls
 for d in doors:
-    w=d['_w']; (u,L)=unit(w['a'],w['b']); c=d['_c']; h=d['width']/2
+    w=d['_w']
+    if w is None: continue
+    (u,L)=unit(w['a'],w['b']); c=d['_c']; h=d['width']/2
     pieces=[]
     if c-h>0.05: pieces.append((0,c-h))
     if L-(c+h)>0.05: pieces.append((c+h,L))
@@ -182,7 +203,27 @@ for w in walls:
             final.append({'floor':w['floor'],'a':[w['a'][0]+u[0]*s,w['a'][1]+u[1]*s],'b':[w['a'][0]+u[0]*x0,w['a'][1]+u[1]*x0],'rooms':w['rooms']})
         s=max(s,x1)
 walls=final
-for d in doors: d.pop('_w'); d.pop('_c')
+# second pass: every wall piece roughly parallel to a door (duplicate / offset walls from tracing gaps) or tiny
+# connector pieces inside the door box are cut too, so every door is a real opening
+door_boxes={}
+for d in doors:
+    c=d['center']; u=d['dir']; h=d['width']/2; n=(-u[1],u[0]); dep=0.65 if d.get('_band') else 0.45
+    pts=[(c[0]+u[0]*h*sx+n[0]*dep*sy, c[1]+u[1]*h*sx+n[1]*dep*sy) for sx,sy in ((-1,-1),(1,-1),(1,1),(-1,1))]
+    door_boxes.setdefault(d['floor'],[]).append((Polygon(pts),u))
+final=[]
+for w in walls:
+    seg=LineString([w['a'],w['b']]); (uw,Lw)=unit(w['a'],w['b']); geom=seg
+    for (bx,u) in door_boxes.get(w['floor'],[]):
+        if not geom.intersects(bx): continue
+        par=abs(uw[0]*u[0]+uw[1]*u[1])>0.9
+        if par or Lw<0.6: geom=geom.difference(bx)
+    parts=[geom] if geom.geom_type=='LineString' else [g for g in getattr(geom,'geoms',[]) if g.geom_type=='LineString']
+    for g in parts:
+        cs=list(g.coords)
+        if len(cs)>=2 and g.length>0.05:
+            final.append(dict(w,a=list(cs[0]),b=list(cs[-1])))
+walls=final
+for d in doors: d.pop('_w'); d.pop('_c'); d.pop('_band',None)
 
 # wall kinds: railing on upper floors facing 1F Central Hall void; tall on 1F hall under void
 hall1=rooms[('1F','Central Hall')]['poly']

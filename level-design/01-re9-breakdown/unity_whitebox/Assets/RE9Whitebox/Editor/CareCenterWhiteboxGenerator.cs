@@ -134,10 +134,9 @@ namespace RE9Whitebox
             return Shader.Find("Standard");
         }
 
-        static Texture2D GridTexture(Color tint)
+        static Texture2D GridTexture()
         {
-            Color32 bc = tint;
-            string p = GenDir + $"/WhiteboxGrid_{bc.r:X2}{bc.g:X2}{bc.b:X2}.png";
+            string p = GenDir + "/WhiteboxGrid_v2.png";
             var t = AssetDatabase.LoadAssetAtPath<Texture2D>(p);
             if (t != null) return t;
             int N = 512; var tex = new Texture2D(N, N, TextureFormat.RGBA32, true);
@@ -145,13 +144,13 @@ namespace RE9Whitebox
             for (int y = 0; y < N; y++)
                 for (int x = 0; x < N; x++)
                 {
+                    byte v = 205;
                     int mx = x % (N / 2), my = y % (N / 2);
-                    bool major = mx < 2 || my < 2 || mx > N / 2 - 3 || my > N / 2 - 3;   // 0.5 m cells (bright, like UE grid)
+                    bool major = mx < 3 || my < 3 || mx > N / 2 - 3 || my > N / 2 - 3;   // 0.5 m cells
                     bool minor = (x % (N / 8) < 1) || (y % (N / 8) < 1);                  // 12.5 cm sub-grid
-                    Color c = tint;
-                    if (minor) c = Color.Lerp(tint, Color.white, 0.18f);
-                    if (major) c = Color.Lerp(tint, Color.white, 0.75f);
-                    px[y * N + x] = c;
+                    if (minor) v = 222;
+                    if (major) v = 255;
+                    px[y * N + x] = new Color32(v, v, v, 255);
                 }
             tex.SetPixels32(px); tex.Apply();
             File.WriteAllBytes(p, tex.EncodeToPNG());
@@ -169,12 +168,11 @@ namespace RE9Whitebox
             var sh = LitShader();
             if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, p); }
             m.shader = sh;
-            var tex = grid ? GridTexture(c) : null;
-            var mc = grid ? Color.white : c;   // grid textures carry their own tint so the lines stay near-white
+            var tex = grid ? GridTexture() : null;
             if (m.HasProperty("_BaseMap")) m.SetTexture("_BaseMap", tex);
             if (m.HasProperty("_MainTex")) m.SetTexture("_MainTex", tex);
-            if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", mc);
-            if (m.HasProperty("_Color")) m.SetColor("_Color", mc);
+            if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", c);
+            if (m.HasProperty("_Color")) m.SetColor("_Color", c);
             if (m.HasProperty("_Glossiness")) m.SetFloat("_Glossiness", 0.15f);
             if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0.15f);
             if (emissive)
@@ -384,6 +382,9 @@ namespace RE9Whitebox
                 new GameObject("Stairs").transform.SetParent(fr, false);
                 new GameObject("Markers").transform.SetParent(fr, false);
                 new GameObject("Lights").transform.SetParent(fr, false);
+                new GameObject("Props").transform.SetParent(fr, false);
+                new GameObject("GuideLights").transform.SetParent(fr, false);
+                new GameObject("Actors").transform.SetParent(fr, false);
             }
             var roomGOs = new Dictionary<string, Transform>();
             var roomData = new Dictionary<string, WbRoom>();
@@ -457,7 +458,7 @@ namespace RE9Whitebox
                              : r.cat == "hub" ? new Color(1f, 0.95f, 0.85f)
                              : (r.floor == "1F" || r.floor == "2F") && west ? new Color(1f, 0.72f, 0.45f)
                              : east ? new Color(0.75f, 0.85f, 1f) : new Color(0.9f, 0.9f, 0.9f);
-                    li.intensity = r.cat == "hub" ? 2.2f : (r.cat == "corridor" ? 0.8f : 1.2f);
+                    li.intensity = r.cat == "hub" ? 2.6f : (r.cat == "corridor" ? 0.6f : 1.0f);   // dim base mood; guide lights come from L.lights
                     li.shadows = LightShadows.None;
                     li.lightmapBakeType = LightmapBakeType.Realtime;
                 }
@@ -624,14 +625,16 @@ namespace RE9Whitebox
                 if (!string.IsNullOrEmpty(m.label)) Label(m.label, mgo.transform, p + Vector3.up * 2.4f, Quaternion.identity, 0.3f, Color.white);
             }
 
+            BuildInteriors(L, floorRoots);
+
             // ---- environment ----
             var sun = new GameObject("WB_Sun"); var sl = sun.AddComponent<Light>(); sl.type = LightType.Directional;
             sl.intensity = 0.35f; sl.color = new Color(0.75f, 0.8f, 1f); sl.shadows = LightShadows.Soft;
             sun.transform.rotation = Quaternion.Euler(55, -30, 0);
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.32f, 0.32f, 0.36f);
-            RenderSettings.ambientEquatorColor = new Color(0.22f, 0.22f, 0.24f);
-            RenderSettings.ambientGroundColor = new Color(0.12f, 0.12f, 0.12f);
+            RenderSettings.ambientSkyColor = new Color(0.30f, 0.30f, 0.34f);
+            RenderSettings.ambientEquatorColor = new Color(0.21f, 0.21f, 0.23f);
+            RenderSettings.ambientGroundColor = new Color(0.11f, 0.11f, 0.11f);
 
             if (s.addPlayer)
             {
@@ -678,6 +681,172 @@ namespace RE9Whitebox
                 Directory.CreateDirectory(Path.GetDirectoryName(s.scenePath));
                 EditorSceneManager.SaveScene(SceneManager.GetActiveScene(), s.scenePath);
             }
+        }
+
+
+        // ---------------- interiors: props / guide lights / actors ----------------
+        static readonly Dictionary<string, Color> PropColors = new Dictionary<string, Color>
+        {
+            {"wood", new Color(0.42f,0.27f,0.16f)}, {"steel", new Color(0.52f,0.55f,0.60f)}, {"fabric", new Color(0.45f,0.16f,0.16f)},
+            {"cabinet", new Color(0.38f,0.29f,0.21f)}, {"shelf", new Color(0.33f,0.26f,0.19f)}, {"bed", new Color(0.74f,0.74f,0.77f)},
+            {"desk", new Color(0.40f,0.29f,0.19f)}, {"stall", new Color(0.58f,0.60f,0.63f)}, {"itembox", new Color(0.62f,0.42f,0.15f)},
+            {"map", new Color(0.90f,0.85f,0.60f)},
+        };
+        static readonly Dictionary<string, Color> PropGlow = new Dictionary<string, Color>
+        {
+            {"reward", new Color(1f,0.80f,0.20f)}, {"quartz", new Color(1f,0.75f,0.10f)}, {"herb", new Color(0.25f,0.9f,0.25f)},
+            {"switch", new Color(1f,0.9f,0.2f)}, {"hazard", new Color(0.95f,0.2f,0.1f)}, {"save", new Color(0.2f,0.9f,0.3f)},
+        };
+        static readonly Dictionary<string, Color> ActorColors = new Dictionary<string, Color>
+        {
+            {"zombie", new Color(0.32f,0.50f,0.28f)}, {"chef", new Color(0.88f,0.88f,0.82f)}, {"diva", new Color(0.62f,0.08f,0.14f)},
+            {"chunk", new Color(0.42f,0.24f,0.18f)}, {"ivstand", new Color(0.70f,0.76f,0.82f)}, {"emily", new Color(0.88f,0.62f,0.72f)},
+            {"corpse", new Color(0.34f,0.29f,0.27f)},
+        };
+        static readonly Dictionary<string, string> ActorZh = new Dictionary<string, string>
+        {
+            {"zombie","丧尸"}, {"chef","厨师"}, {"diva","歌姬"}, {"chunk","大块头"}, {"ivstand","输液架怪"}, {"emily","艾米丽"}, {"corpse","尸体"},
+        };
+        static Dictionary<string, Material> fixtureMats = new Dictionary<string, Material>();
+        static Material PropMat(string key)
+        {
+            if (mats.TryGetValue("prop_" + key, out var m)) return m;
+            if (key == "wall") return mats["wall"];
+            if (PropGlow.TryGetValue(key, out var g)) m = Mat("WB_Prop_" + key, g, false, true);
+            else m = Mat("WB_Prop_" + key, PropColors.TryGetValue(key, out var c) ? c : new Color(0.45f, 0.45f, 0.47f), false);
+            mats["prop_" + key] = m; return m;
+        }
+        static Material FixtureMat(Color c, bool on)
+        {
+            string k = on ? $"WB_Fixture_{Mathf.RoundToInt(c.r * 8)}{Mathf.RoundToInt(c.g * 8)}{Mathf.RoundToInt(c.b * 8)}" : "WB_Fixture_Off";
+            if (fixtureMats.TryGetValue(k, out var m) && m) return m;
+            m = on ? Mat(k, c * 1.6f, false, true) : Mat(k, new Color(0.25f, 0.25f, 0.25f), false);
+            if (on && m.HasProperty("_EmissionColor")) m.SetColor("_EmissionColor", c * 2.2f);
+            fixtureMats[k] = m; return m;
+        }
+        static GameObject Prim(PrimitiveType t, string name, Transform parent, Vector3 lp, Vector3 scale, Material mat, bool keepCollider)
+        {
+            var go = GameObject.CreatePrimitive(t); go.name = name;
+            go.transform.SetParent(parent, false); go.transform.localPosition = lp; go.transform.localScale = scale;
+            go.GetComponent<MeshRenderer>().sharedMaterial = mat;
+            if (!keepCollider) UnityEngine.Object.DestroyImmediate(go.GetComponent<Collider>());
+            return go;
+        }
+
+        static void BuildInteriors(WbLevel L, Dictionary<string, Transform> floorRoots)
+        {
+            fixtureMats.Clear();
+            int np = 0, nl = 0, na = 0;
+            if (L.props != null) foreach (var p in L.props)
+            {
+                if (!floorRoots.TryGetValue(p.floor, out var fr)) continue;
+                var go = new GameObject($"Prop_{p.type}  [{p.room}]"); go.transform.SetParent(fr.Find("Props"), false);
+                go.transform.localPosition = new Vector3(p.pos[0], p.y, p.pos[1]);
+                go.transform.localRotation = Quaternion.Euler(0, p.yaw, 0);
+                var mat = PropMat(string.IsNullOrEmpty(p.mat) ? "default" : p.mat);
+                float w = p.size[0], d = p.size[1], h = p.size[2];
+                if (p.type == "chandelier" || p.type == "valve" || p.type == "roulette" || p.type == "plaque" && false)
+                    Prim(PrimitiveType.Cylinder, "Shape", go.transform, new Vector3(0, h * 0.5f, 0), new Vector3(w, h * 0.5f, d), mat, false);
+                else
+                    Prim(PrimitiveType.Cube, "Shape", go.transform, new Vector3(0, h * 0.5f, 0), new Vector3(w, h, d), mat, false);
+                if (p.collide)
+                {
+                    var bc = go.AddComponent<BoxCollider>(); bc.center = new Vector3(0, h * 0.5f, 0); bc.size = new Vector3(w, h, d);
+                }
+                GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic);
+                np++;
+            }
+            if (L.lights != null) foreach (var l in L.lights)
+            {
+                if (!floorRoots.TryGetValue(l.floor, out var fr)) continue;
+                var go = new GameObject($"GuideLight_{l.type}  [{l.room}]" + (string.IsNullOrEmpty(l.label) ? "" : "  " + l.label));
+                go.transform.SetParent(fr.Find("GuideLights"), false);
+                go.transform.localPosition = new Vector3(l.pos[0], l.pos[1], l.pos[2]);
+                var c = new Color(l.color[0], l.color[1], l.color[2]);
+                var li = go.AddComponent<Light>();
+                li.type = l.type == "spot" ? LightType.Spot : LightType.Point;
+                if (li.type == LightType.Spot) { go.transform.localRotation = Quaternion.Euler(90, 0, 0); li.spotAngle = 70; }
+                li.color = c; li.intensity = l.intensity; li.range = l.range;
+                li.shadows = (l.type == "chandelier" || l.type == "spot" || l.type == "sconce") ? LightShadows.Soft : LightShadows.None;
+                li.lightmapBakeType = LightmapBakeType.Realtime;
+                Vector3 fs = l.type == "chandelier" ? new Vector3(1.2f, 0.35f, 1.2f) : l.type == "sconce" ? new Vector3(0.22f, 0.3f, 0.22f)
+                           : l.type == "ceiling" ? new Vector3(1.2f, 0.06f, 0.3f) : l.type == "desklamp" ? new Vector3(0.18f, 0.12f, 0.18f)
+                           : l.type == "indicator" ? new Vector3(0.12f, 0.12f, 0.12f) : new Vector3(0.3f, 0.2f, 0.3f);
+                bool grp = !string.IsNullOrEmpty(l.group);
+                var fx = Prim(l.type == "chandelier" ? PrimitiveType.Cylinder : PrimitiveType.Cube, "Fixture", go.transform,
+                              new Vector3(0, l.type == "ceiling" ? 0 : 0.12f, 0), fs, FixtureMat(c, !grp), false);
+                var fr2 = fx.GetComponent<MeshRenderer>(); fr2.shadowCastingMode = ShadowCastingMode.Off;
+                if (grp)
+                {
+                    var lg = go.AddComponent<WhiteboxLightGroup>(); lg.group = l.group; lg.fixture = fr2;
+                    lg.onMat = FixtureMat(c, true); lg.offMat = FixtureMat(c, false);
+                    li.enabled = false;
+                }
+                nl++;
+            }
+            if (L.actors != null) foreach (var a in L.actors)
+            {
+                if (!floorRoots.TryGetValue(a.floor, out var fr)) continue;
+                var go = new GameObject($"Actor_{a.type}  [{a.room}]" + (string.IsNullOrEmpty(a.label) ? "" : "  " + a.label));
+                go.transform.SetParent(fr.Find("Actors"), false);
+                go.transform.localPosition = new Vector3(a.pos[0], a.y, a.pos[1]);
+                go.transform.localRotation = Quaternion.Euler(0, a.yaw, 0);
+                var col = ActorColors.TryGetValue(a.type, out var cc) ? cc : new Color(0.5f, 0.5f, 0.5f);
+                var mat = mats.TryGetValue("actor_" + a.type, out var am) ? am : (mats["actor_" + a.type] = Mat("WB_Actor_" + a.type, col, false));
+                var body = new GameObject("Body"); body.transform.SetParent(go.transform, false);
+                body.transform.localScale = Vector3.one * (a.scale > 0 ? a.scale : 1f);
+                float headY;
+                if (a.type == "ivstand")
+                {
+                    Prim(PrimitiveType.Cylinder, "Pole", body.transform, new Vector3(0, 1.0f, 0), new Vector3(0.08f, 1.0f, 0.08f), mat, false);
+                    Prim(PrimitiveType.Cylinder, "Base", body.transform, new Vector3(0, 0.05f, 0), new Vector3(0.6f, 0.05f, 0.6f), mat, false);
+                    Prim(PrimitiveType.Cube, "Bag", body.transform, new Vector3(0, 1.85f, 0.12f), new Vector3(0.25f, 0.35f, 0.08f), mats["lock_jointplug"], false);
+                    headY = 2.3f;
+                }
+                else if (a.pose == "lying")
+                {
+                    Prim(PrimitiveType.Capsule, "Torso", body.transform, new Vector3(0, 0.2f, 0), new Vector3(0.45f, 0.85f, 0.3f), mat, false).transform.localRotation = Quaternion.Euler(90, 0, 0);
+                    Prim(PrimitiveType.Sphere, "Head", body.transform, new Vector3(0, 0.2f, 0.95f), Vector3.one * 0.24f, mat, false);
+                    headY = 0.9f;
+                }
+                else if (a.pose == "crawl")
+                {
+                    Prim(PrimitiveType.Capsule, "Torso", body.transform, new Vector3(0, 0.35f, 0), new Vector3(0.45f, 0.6f, 0.35f), mat, false).transform.localRotation = Quaternion.Euler(75, 0, 0);
+                    Prim(PrimitiveType.Sphere, "Head", body.transform, new Vector3(0, 0.45f, 0.65f), Vector3.one * 0.25f, mat, false);
+                    headY = 1.0f;
+                }
+                else
+                {
+                    Prim(PrimitiveType.Capsule, "Torso", body.transform, new Vector3(0, 0.85f, 0), new Vector3(0.48f, 0.85f, 0.32f), mat, false);
+                    Prim(PrimitiveType.Sphere, "Head", body.transform, new Vector3(0, 1.62f, 0.04f), Vector3.one * 0.26f, mat, false);
+                    if (a.type == "zombie" || a.type == "chunk" || a.type == "chef")
+                    {   // arms reaching forward: reads as hostile from a distance
+                        foreach (var sx in new[] { -0.22f, 0.22f })
+                            Prim(PrimitiveType.Cube, "Arm", body.transform, new Vector3(sx, 1.3f, 0.3f), new Vector3(0.1f, 0.1f, 0.6f), mat, false);
+                    }
+                    headY = 2.05f;
+                }
+                headY *= (a.scale > 0 ? a.scale : 1f);
+                bool patrol = a.patrol != null && a.patrol.Length >= 4 && a.speed > 0;
+                if (!patrol)
+                {
+                    var bc = go.AddComponent<CapsuleCollider>();
+                    if (a.pose == "lying" || a.pose == "crawl") { bc.direction = 2; bc.height = 1.8f; bc.radius = 0.3f; bc.center = new Vector3(0, 0.3f, 0.3f); }
+                    else { bc.height = 1.8f * (a.scale > 0 ? a.scale : 1f); bc.radius = 0.3f * (a.scale > 0 ? a.scale : 1f); bc.center = new Vector3(0, bc.height * 0.5f, 0); }
+                }
+                var act = go.AddComponent<WhiteboxActor>(); act.actorType = a.type; act.label = a.label; act.speed = a.speed;
+                if (patrol)
+                {
+                    var pts = new List<Vector3>();
+                    for (int i = 0; i + 1 < a.patrol.Length; i += 2) pts.Add(fr.TransformPoint(new Vector3(a.patrol[i], a.y, a.patrol[i + 1])));
+                    act.patrol = pts.ToArray();
+                }
+                string txt = string.IsNullOrEmpty(a.label) ? (ActorZh.TryGetValue(a.type, out var z) ? z : a.type) : a.label;
+                var lb = Label(txt, go.transform, new Vector3(0, headY, 0), Quaternion.identity, 0.24f, a.type == "emily" ? new Color(1f, 0.8f, 0.9f) : new Color(1f, 0.45f, 0.4f));
+                act.labelTf = lb.transform;
+                na++;
+            }
+            Debug.Log($"[RE9Whitebox] Interiors: {np} props, {nl} guide lights, {na} actors.");
         }
 
         // ---------------- previews ----------------

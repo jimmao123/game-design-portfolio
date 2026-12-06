@@ -28,9 +28,11 @@ namespace RE9Whitebox
         public float speed;             // m/s for the leg leading here (0 = default)
         public string caption, section, sub;
         public string stair, from;      // for type=stair: stair name + floor we start on
-        public bool cut;                // jump-cut (fade) to this stop instead of walking (used where the whitebox has no open connection)
+        public bool cut;                // jump-cut (fade) to this stop instead of walking (legacy; v2 route is one continuous take)
+        public string[] unlock;         // door keys "1F|RoomA|RoomB" opened during this stop's pause (locked doors block pathing until then)
+        public string[] lights;         // light groups switched on during this stop's pause
     }
-    [Serializable] public class WtRoute { public float speed = 3.4f; public float introSec = 8f; public WtStop[] stops; }
+    [Serializable] public class WtRoute { public float speed = 3.4f; public float introSec = 8f; public float descendSec = 5f; public WtStop[] stops; }
 
     [Serializable] public class WtFrame { public float t, x, y, z, yaw, pitch; public string floor, room; public int stop; public int pause; public int mode; public float fade; }
     [Serializable] public class WtFrames { public int fps, w, h; public WtFrame[] frames; public string[] stopRooms; }
@@ -57,6 +59,26 @@ namespace RE9Whitebox
             catch (Exception e) { Debug.LogError("[Walkthrough] FAILED: " + e); EditorApplication.Exit(1); }
         }
 
+        public static void Probe()
+        {
+            var settings = new WhiteboxSettings();
+            EditorSceneManager.OpenScene(settings.scenePath, OpenSceneMode.Single);
+            L = JsonUtility.FromJson<WbLevel>(File.ReadAllText(settings.dataPath));
+            var pl = GameObject.Find("WB_Player"); if (pl) pl.SetActive(false);
+            Physics.SyncTransforms();
+            foreach (var q in Arg("-wtProbe", "").Split(';'))
+            {
+                var t = q.Split(','); if (t.Length < 3) continue;
+                float fy = FloorY(t[0]); var p = new Vector3(float.Parse(t[1]), fy, float.Parse(t[2]));
+                var sb = new StringBuilder($"[Walkthrough] PROBE {q}: ");
+                if (Physics.Raycast(p + Vector3.up, Vector3.down, out var hit, 1.6f)) sb.Append($"ray={hit.collider.name}({hit.collider.transform.parent?.name}) y={hit.point.y - fy:F2}; ");
+                else sb.Append("ray=none; ");
+                foreach (var c in Physics.OverlapCapsule(p + Vector3.up * 0.67f, p + Vector3.up * 1.8f, 0.22f))
+                    sb.Append($"hit {c.name}<{c.transform.parent?.name}> ");
+                Debug.Log(sb.ToString());
+            }
+        }
+
         // ---------------- grid / A* ----------------
         class Grid
         {
@@ -70,6 +92,30 @@ namespace RE9Whitebox
         }
         static readonly Dictionary<string, Grid> grids = new Dictionary<string, Grid>();
         static float FloorY(string f) => L.floors.First(x => x.id == f).level * H;
+
+        // ---------------- locked doors ----------------
+        static readonly HashSet<string> opened = new HashSet<string>();
+        static string DoorKey(string floor, string a, string b) { var r = new[] { a, b }.OrderBy(x => x, StringComparer.Ordinal).ToArray(); return floor + "|" + r[0] + "|" + r[1]; }
+        static string DoorKey(WbDoor d) => DoorKey(d.floor, d.rooms[0], d.rooms.Length > 1 ? d.rooms[1] : "");
+        static string NormKey(string k) { var p = k.Split('|'); return DoorKey(p[0], p[1], p.Length > 2 ? p[2] : ""); }
+        static WbDoor FindDoor(string key) { var k = NormKey(key); var d = L.doors.FirstOrDefault(x => DoorKey(x) == k); if (d == null) throw new Exception("unknown door " + key); return d; }
+        static bool IsLocked(WbDoor d) => !string.IsNullOrEmpty(d.lockCat) && d.lockCat != "none" && !opened.Contains(DoorKey(d));
+        static HashSet<int> Blocked(Grid g)
+        {
+            var bl = new HashSet<int>();
+            foreach (var d in L.doors.Where(x => x.floor == g.floor && IsLocked(x)))
+            {
+                Vector2 c = new Vector2(d.center[0], d.center[1]), u = new Vector2(d.dir[0], d.dir[1]).normalized, n = new Vector2(-u.y, u.x);
+                float ha = d.width * 0.5f + 0.3f, hn = 0.5f;
+                var cc = g.C(c); int R = Mathf.CeilToInt((ha + 1) / Cell);
+                for (int j = cc.y - R; j <= cc.y + R; j++) for (int i = cc.x - R; i <= cc.x + R; i++)
+                    {
+                        if (!g.In(i, j)) continue; var q = g.P(i, j) - c;
+                        if (Mathf.Abs(Vector2.Dot(q, u)) <= ha && Mathf.Abs(Vector2.Dot(q, n)) <= hn) bl.Add(i + j * g.nx);
+                    }
+            }
+            return bl;
+        }
 
         static bool Clear(Vector3 p, float r) => !Physics.CheckCapsule(p + Vector3.up * (0.45f + r), p + Vector3.up * 1.8f, r, ~0, QueryTriggerInteraction.Ignore);
 
@@ -155,6 +201,7 @@ namespace RE9Whitebox
                 }
             }
             int N = g.nx * g.nz; var gs = new float[N]; var from = new int[N]; var closed = new bool[N];
+            var blocked = Blocked(g);
             for (int k = 0; k < N; k++) { gs[k] = float.MaxValue; from[k] = -1; }
             int si = s.x + s.y * g.nx, ti = t.x + t.y * g.nx;
             var open = new SortedSet<(float, int)>(); gs[si] = 0; open.Add((0, si));
@@ -168,13 +215,13 @@ namespace RE9Whitebox
                 for (int d = 0; d < 8; d++)
                 {
                     int ni = ci + di[d], nj = cj + dj[d]; if (!g.In(ni, nj)) continue; int nk = ni + nj * g.nx;
-                    if (g.pen[nk] < 0 || closed[nk]) continue;
+                    if (g.pen[nk] < 0 || closed[nk] || blocked.Contains(nk)) continue;
                     if (d >= 4 && (g.pen[ci + di[d] + cj * g.nx] < 0 || g.pen[ci + (cj + dj[d]) * g.nx] < 0)) continue;
                     float c = (d < 4 ? 1f : 1.414f) * (1 + g.pen[nk]);
                     float ng = gs[k] + c; if (ng < gs[nk]) { gs[nk] = ng; from[nk] = k; open.Add((ng + Hh(nk), nk)); }
                 }
             }
-            if (from[ti] < 0 && ti != si) throw new Exception($"A* failed on {g.floor} {a}->{b}");
+            if (from[ti] < 0 && ti != si) throw new Exception($"A* failed on {g.floor} {a}->{b} (locked: {string.Join(", ", L.doors.Where(x => x.floor == g.floor && IsLocked(x)).Select(DoorKey))})");
             var cells = new List<int>(); for (int k = ti; k >= 0; k = from[k]) { cells.Add(k); if (k == si) break; }
             cells.Reverse();
             // string pull: LOS may not pass cells with higher penalty than the A* cells it replaces
@@ -188,7 +235,7 @@ namespace RE9Whitebox
                 for (int j = i0 + 2; j < pts.Count; j++)
                 {
                     maxPen = Mathf.Max(maxPen, pens[j]);
-                    if (!Los(g, pts[i0], pts[j], maxPen)) break;   // greedy: stop at first failure keeps path tight to A*
+                    if (!Los(g, pts[i0], pts[j], maxPen, blocked)) break;   // greedy: stop at first failure keeps path tight to A*
                     best = j;
                 }
                 outp.Add(pts[best]); i0 = best;
@@ -198,10 +245,14 @@ namespace RE9Whitebox
             outp[outp.Count - 1] = g.Pen(b) >= 0 ? b : g.P(t.x, t.y);
             return outp;
         }
-        static bool Los(Grid g, Vector2 a, Vector2 b, int maxPen)
+        static bool Los(Grid g, Vector2 a, Vector2 b, int maxPen, HashSet<int> blocked)
         {
             float len = Vector2.Distance(a, b); int n = Mathf.CeilToInt(len / (Cell * 0.4f));
-            for (int k = 0; k <= n; k++) { int p = g.Pen(Vector2.Lerp(a, b, k / (float)n)); if (p < 0 || p > maxPen) return false; }
+            for (int k = 0; k <= n; k++)
+            {
+                var q = Vector2.Lerp(a, b, k / (float)n); int p = g.Pen(q); if (p < 0 || p > maxPen) return false;
+                var c = g.C(q); if (blocked.Contains(c.x + c.y * g.nx)) return false;
+            }
             return true;
         }
 
@@ -238,8 +289,10 @@ namespace RE9Whitebox
         {
             var pts = new List<PathPt>(); stopIdx = new List<(int, WtStop)>();
             string floor = null; Vector2 cur = Vector2.zero;
+            opened.Clear();
             for (int si = 0; si < route.stops.Length; si++)
             {
+                if (si > 0 && route.stops[si - 1].unlock != null) foreach (var k in route.stops[si - 1].unlock) opened.Add(DoorKey(FindDoor(k)));
                 var st = route.stops[si];
                 if (st.type == "stair")
                 {
@@ -300,6 +353,18 @@ namespace RE9Whitebox
             Physics.SyncTransforms();
 
             var path = BuildPath(route, out var stops);
+            opened.Clear();
+            // scene hooks: door panels (by key), actors, switchable light groups
+            var panels = new Dictionary<string, (Transform panel, WbDoor d, Transform fr)>();
+            foreach (var di in root.GetComponentsInChildren<WhiteboxDoorInfo>(true))
+            {
+                var pt = di.transform.Find("LockedPanel"); if (!pt) continue;
+                panels[DoorKey(di.floorId, di.roomA, di.roomB)] = (pt, null, di.transform.parent.parent);
+            }
+            foreach (var d in L.doors) { var k = DoorKey(d); if (panels.TryGetValue(k, out var e)) panels[k] = (e.panel, d, e.fr); }
+            var actors = root.GetComponentsInChildren<WhiteboxActor>(true).ToList();
+            var groups = root.GetComponentsInChildren<WhiteboxLightGroup>(true).ToList();
+            foreach (var lg in groups) lg.Set(false);
             Debug.Log($"[Walkthrough] path points {path.Count}, stops {stops.Count}");
 
             // cumulative arc length
@@ -357,9 +422,21 @@ namespace RE9Whitebox
             var rt = new RenderTexture(W, Hh, 24) { antiAliasing = every > 0 ? 1 : 8 };
             var tex = new Texture2D(W, Hh, TextureFormat.RGB24, false);
             int frameNo = 0;
+            float actorT = 0;
             void Emit(WtFrame fr)
             {
                 frames.Add(fr);
+                actorT = fr.t;
+                var cp0 = cam.transform.position;
+                foreach (var a in actors)
+                {
+                    a.Sample(actorT);
+                    if (a.labelTf) { var lv = a.labelTf.position - cp0; a.labelTf.rotation = Quaternion.LookRotation(lv); float ls = Mathf.Clamp(lv.magnitude / 5f, 0.3f, 1.3f); a.labelTf.localScale = new Vector3(ls, ls, ls) / Mathf.Max(a.transform.lossyScale.x, 1e-3f) * a.transform.lossyScale.x; }
+                    // never render a placeholder the camera is standing inside
+                    var dd = a.transform.position - cp0; dd.y = 0;
+                    bool vis = dd.sqrMagnitude > 0.8f * 0.8f || Mathf.Abs(a.transform.position.y + 1f - cp0.y) > 2.5f;
+                    foreach (var r in a.GetComponentsInChildren<Renderer>()) r.enabled = vis;
+                }
                 if (every > 0 && frameNo % every != 0) { frameNo++; return; }
                 cam.targetTexture = rt; cam.Render(); RenderTexture.active = rt;
                 tex.ReadPixels(new Rect(0, 0, W, Hh), 0, 0); RenderTexture.active = null; GL.Flush(); cam.targetTexture = null;
@@ -369,6 +446,7 @@ namespace RE9Whitebox
                 if (frameNo % 600 == 0) Debug.Log($"[Walkthrough] frame {frameNo}");
             }
 
+            float introEnd = 0;
             // ---- intro orbit (ceilings off, 1F+2F) ----
             {
                 ShowFloors(n => n == "1F" || n == "2F");
@@ -386,19 +464,41 @@ namespace RE9Whitebox
                     cam.fieldOfView = 42;
                     Emit(new WtFrame { t = i * dt, x = cam.transform.position.x, y = cam.transform.position.y, z = cam.transform.position.z, mode = 1, stop = -1, floor = "", room = "" });
                 }
-                ShowFloors(n2 => true); foreach (var c in ceilings) c.SetActive(true);
+                // continuous descent from the aerial orbit into the first stop (no cut)
+                Vector3 p0 = cam.transform.position; var q0 = cam.transform.rotation;
+                Vector3 p3 = path[0].p;
+                var nb = PosAt(Mathf.Min(3f, S[P - 1]), out _); var fd0 = nb - p3; fd0.y = 0;
+                var st0 = route.stops[0];
+                if (st0.lookAt != null) fd0 = new Vector3(st0.lookAt[0] - p3.x, 0, st0.lookAt[1] - p3.z);
+                var q3 = Quaternion.Euler(-2f, Mathf.Atan2(fd0.x, fd0.z) * Mathf.Rad2Deg, 0);
+                Vector3 p1 = new Vector3(p3.x, p0.y * 0.75f + p3.y * 0.25f, p3.z) - fd0.normalized * 14f;
+                Vector3 p2 = p3 + Vector3.up * 7.5f - fd0.normalized * 2.0f;
+                int nd = Mathf.RoundToInt(route.descendSec * fps); bool ceilOn = false;
+                for (int i = 1; i <= nd; i++)
+                {
+                    float u = i / (float)nd, e = u * u * (3 - 2 * u);
+                    Vector3 bp = Mathf.Pow(1 - e, 3) * p0 + 3 * Mathf.Pow(1 - e, 2) * e * p1 + 3 * (1 - e) * e * e * p2 + e * e * e * p3;
+                    float rotE = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.15f, 1f, u));
+                    cam.transform.SetPositionAndRotation(bp, Quaternion.Slerp(q0, q3, rotE));
+                    cam.fieldOfView = Mathf.Lerp(42, 68, e);
+                    if (!ceilOn && bp.y < FloorY("2F") + 4.0f) { foreach (var c in ceilings) c.SetActive(true); ceilOn = true; }
+                    if (bp.y < FloorY("2F") + 8f) ShowFloors(n2 => n2 == "1F" || n2 == "2F");
+                    Emit(new WtFrame { t = (n + i) * dt, x = bp.x, y = bp.y, z = bp.z, mode = 1, stop = -1, floor = "", room = "" });
+                }
+                foreach (var c in ceilings) c.SetActive(true);
                 cam.fieldOfView = 68;
+                introEnd = (n + nd) * dt;
             }
             // hide B1 (below) and 3F (attic) during the walk to save draw + avoid stray geometry
             ShowFloors(n => n == "1F" || n == "2F");
 
             // ---- walk ----
             var pauses = new Dictionary<int, WtStop>(); // path index -> stop
-            foreach (var (idx, st) in stops) if (st.pause > 0 || st.lookAt != null) pauses[idx] = st;
+            foreach (var (idx, st) in stops) if (st.pause > 0 || st.lookAt != null || st.unlock != null || st.lights != null) pauses[idx] = st;
             var pauseS = pauses.Keys.Select(k => (s: S[k], k)).OrderBy(x => x.s).ToList();
-            float s0 = 0, v = 0, yaw = 0, pitch = -2f, tt = 0; int nextPause = 0;
+            float s0 = 0, v = 0, yaw = 0, pitch = -2f, tt = introEnd; int nextPause = 0;
             if (pauseS.Count > 0 && pauseS[0].s < 0.01f) nextPause = 0;
-            { PosAt(Mathf.Min(2.2f, S[P - 1]), out _); var a = PosAt(0, out _); var b2 = PosAt(Mathf.Min(2.2f, S[P - 1]), out _); yaw = Mathf.Atan2(b2.x - a.x, b2.z - a.z) * Mathf.Rad2Deg; }
+            { var e3 = cam.transform.rotation.eulerAngles; yaw = e3.y; pitch = Mathf.DeltaAngle(0, e3.x); }
             int lastRoomStop = 0; string room = "", rfloor = "1F";
             const float acc = 2.2f;
             var doneP = new HashSet<int>();
@@ -408,8 +508,28 @@ namespace RE9Whitebox
                 if (nextPause < pauseS.Count && s0 >= pauseS[nextPause].s - 0.02f && !doneP.Contains(pauseS[nextPause].k))
                 {
                     var st = pauses[pauseS[nextPause].k]; doneP.Add(pauseS[nextPause].k);
-                    float dur = Mathf.Max(st.pause, 0.8f); int n = Mathf.RoundToInt(dur * fps); float yaw0 = yaw;
+                    float dur = Mathf.Max(st.pause, (st.unlock != null || st.lights != null) ? 2.6f : 0.8f); int n = Mathf.RoundToInt(dur * fps); float yaw0 = yaw;
                     var pos = PosAt(s0, out int seg0);
+                    // door to open during this pause: swing the panel away from the camera around its hinge
+                    var swing = new List<(Transform pivot, float ang)>();
+                    if (st.unlock != null) foreach (var k in st.unlock)
+                        {
+                            var d = FindDoor(k); var key = DoorKey(d);
+                            if (!panels.TryGetValue(key, out var pe) || pe.panel == null) { Debug.LogWarning("[Walkthrough] no panel for " + k); continue; }
+                            Vector2 c = new Vector2(d.center[0], d.center[1]), u = new Vector2(d.dir[0], d.dir[1]).normalized;
+                            var hingeL = c - u * (d.width * 0.5f - 0.04f);
+                            var pv = new GameObject("Pivot").transform; pv.SetParent(pe.panel.parent, false);
+                            pv.position = pe.fr.TransformPoint(new Vector3(hingeL.x, 0, hingeL.y));
+                            pe.panel.SetParent(pv, true);
+                            var away = new Vector2(c.x - pos.x, c.y - pos.z);
+                            float best = 90; float bd = -1e9f;
+                            foreach (var ang in new[] { 92f, -92f })
+                            { var r3 = Quaternion.Euler(0, ang, 0) * new Vector3(u.x, 0, u.y); float sc = Vector2.Dot(new Vector2(r3.x, r3.z), away); if (sc > bd) { bd = sc; best = ang; } }
+                            swing.Add((pv, best));
+                        }
+                    if (st.lookAt == null && st.unlock != null && st.unlock.Length > 0)
+                    { var d = FindDoor(st.unlock[0]); st.lookAt = new[] { d.center[0], d.center[1], 1.3f }; }
+                    var lgOn = st.lights != null ? groups.Where(g2 => st.lights.Contains(g2.group)).ToList() : new List<WhiteboxLightGroup>();
                     if (st.lookAt == null)
                     {
                         // face the most open direction (smoothed raycast depth), biased slightly toward the arrival heading
@@ -438,10 +558,20 @@ namespace RE9Whitebox
                         else ty = yaw0 + 25f * Mathf.Sin(u * Mathf.PI * 2f);
                         yaw = Mathf.LerpAngle(yaw, ty, 1 - Mathf.Exp(-dt / 0.45f)); pitch = Mathf.Lerp(pitch, tp, 1 - Mathf.Exp(-dt / 0.45f));
                         cam.transform.SetPositionAndRotation(pos, Quaternion.Euler(pitch, yaw, 0));
+                        float tIn = i / (float)fps;
+                        foreach (var (pv, ang) in swing)
+                        { float e2 = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.7f, 1.9f, tIn)); pv.localRotation = Quaternion.Euler(0, ang * e2, 0); }
+                        if (lgOn.Count > 0)
+                        {   // switch flicks at 0.6 s, tubes stutter before staying on
+                            float lt = tIn - 0.6f; bool on = lt >= 0 && !(lt > 0.12f && lt < 0.25f) && !(lt > 0.4f && lt < 0.47f);
+                            foreach (var g2 in lgOn) g2.Set(on);
+                        }
                         UpdateRoom(pos, ref room, ref rfloor, path[seg0].floor);
                         Emit(new WtFrame { t = tt, x = pos.x, y = pos.y, z = pos.z, yaw = yaw, pitch = pitch, floor = path[seg0].floor, room = room, stop = path[seg0].stop, pause = 1 });
                         tt += dt;
                     }
+                    foreach (var (pv, ang) in swing) pv.localRotation = Quaternion.Euler(0, ang, 0);
+                    foreach (var g2 in lgOn) g2.Set(true);
                     nextPause++; continue;
                 }
                 if (s0 >= S[P - 1] - 0.01f) break;

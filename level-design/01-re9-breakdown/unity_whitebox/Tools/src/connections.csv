@@ -1,0 +1,110 @@
+﻿from_floor,from_room,to_floor,to_room,lock,from_zh,to_zh
+1F,Central Hall,1F,Courtyard,三块石英(月/日/星),中央大厅,中庭(出口)
+1F,Central Hall,1F,East Wing Lobby,东翼钥匙卡,中央大厅,东翼大堂
+1F,Central Hall,1F,Elevator Corridor,,中央大厅,电梯走廊
+1F,Central Hall,1F,Guard Office,,中央大厅,警卫室
+1F,Central Hall,1F,South West Corridor,西翼钥匙卡,中央大厅,西南走廊
+1F,Central Hall,2F,Gallery Corridor,单向:另一侧解锁,中央大厅,画廊走廊
+1F,Central Hall,2F,Nurses' Corridor,,中央大厅,护士走廊
+1F,Guard Office,1F,Medication Room,,警卫室,药房
+1F,Medication Room,1F,Observation Room 1,腕带Lv3,药房,观察室1
+1F,Medication Room,1F,Observation Room 2,腕带Lv3,药房,观察室2
+1F,South West Corridor,1F,Parlor,红宝石,西南走廊,会客厅(赌场)
+1F,South West Corridor,1F,Service Hallway,,西南走廊,服务走廊
+1F,South West Corridor,1F,South West Stairway,,西南走廊,西南楼梯间
+1F,South West Corridor,1F,West Corridor,单向:另一侧解锁,西南走廊,西走廊
+1F,West Corridor,1F,Dining Room,,西走廊,餐厅
+1F,West Corridor,1F,Kitchen,,西走廊,厨房
+1F,West Corridor,1F,Restroom,,西走廊,洗手间
+1F,Kitchen,1F,Pantry,食品储藏室钥匙(厨师掉落),厨房,食品储藏室
+1F,Kitchen,1F,Service Hallway,,厨房,服务走廊
+1F,Service Hallway,1F,Garage Entry,腕带Lv1,服务走廊,车库入口走廊
+1F,Dining Room,1F,North West Corridor,,餐厅,西北走廊
+1F,North West Corridor,1F,Filing Room,,西北走廊,档案室
+1F,North West Corridor,1F,North West Stairway,,西北走廊,西北楼梯间
+1F,Filing Room,1F,Filing Storeroom,腕带Lv1,档案室,档案储藏间
+1F,North West Stairway,1F,Cold Storage,扳手,西北楼梯间,冷藏室
+1F,North West Stairway,2F,Landing 2F,,西北楼梯间,2F平台
+2F,North West Stairway,3F,Lounge,,西北楼梯间,休息室
+1F,Garage Entry,1F,Custodian's Office,,车库入口走廊,管理员办公室
+1F,Garage Entry,1F,Garage,,车库入口走廊,车库
+1F,Garage Entry,1F,South West Stairway,,车库入口走廊,西南楼梯间
+1F,South West Stairway,2F,Office,,西南楼梯间,办公室
+1F,East Wing Lobby,1F,Examination Room,,东翼大堂,检查室
+1F,East Wing Lobby,1F,Waiting Room,单向:另一侧解锁,东翼大堂,候诊室
+1F,Examination Room,1F,Treatment Room,,检查室,治疗室
+1F,Treatment Room,1F,North East Corridor,,治疗室,东北走廊
+1F,North East Corridor,1F,Blood Lab,,东北走廊,血液实验室
+1F,North East Corridor,1F,Isolation Ward Lobby,,东北走廊,隔离区大厅
+1F,Blood Lab,1F,Blood Reports Room,腕带Lv1,血液实验室,血液报告室
+1F,Waiting Room,1F,Closet,腕带Lv1,候诊室,储物间
+1F,Waiting Room,1F,Connecting Corridor,,候诊室,连接走廊
+1F,Connecting Corridor,1F,East Stairway,,连接走廊,东楼梯间
+1F,Connecting Corridor,1F,Isolation Ward Lobby,,连接走廊,隔离区大厅
+1F,Isolation Ward Lobby,1F,Isolation Ward Entry,腕带Lv2,隔离区大厅,隔离区入口
+1F,Isolation Ward Entry,1F,Isolation Ward,,隔离区入口,隔离病区
+1F,Isolation Ward,1F,Isolation Room 1,,隔离病区,隔离室1
+1F,Isolation Ward,1F,Isolation Room 2,,隔离病区,隔离室2
+1F,Isolation Ward,1F,Isolation Room 3,,隔离病区,隔离室3
+1F,Isolation Ward,1F,Security Team's Office,,隔离病区,安保队办公室
+1F,Security Team's Office,1F,Security Manager's Office,,安保队办公室,安保主管办公室
+1F,Security Manager's Office,1F,Archive Room,,安保主管办公室,资料室
+1F,Elevator Corridor,1F,Rehabilitation Ward,,电梯走廊,康复病房
+1F,Elevator Corridor,B1,Elevator Passage,电梯(剧情),电梯走廊,电梯通道
+1F,Rehabilitation Ward,1F,Rehabilitation Overflow Ward,,康复病房,康复备用病房
+1F,Rehabilitation Ward,1F,Rehabilitation Ward Main Office,,康复病房,康复病房主办公室
+1F,Rehabilitation Ward,1F,Rehabilitation Ward Storeroom,,康复病房,康复病房储藏室
+1F,Rehabilitation Overflow Ward,1F,South East Stairway,,康复备用病房,东南楼梯间
+1F,South East Stairway,2F,Central Lounge,,东南楼梯间,中央休息室
+1F,East Stairway,2F,Lead Researcher's Office Lounge,,东楼梯间,首席研究员会客室
+1F,East Stairway,2F,Locker Room,,东楼梯间,更衣室
+2F,Gallery Corridor,2F,Bar & Lounge,,画廊走廊,酒吧休息室
+2F,Gallery Corridor,2F,Chairman's Office Lounge,,画廊走廊,理事长会客室
+2F,Gallery Corridor,2F,Gallery,,画廊走廊,画廊
+2F,Bar & Lounge,2F,Landing 2F,,酒吧休息室,2F平台
+2F,Landing 2F,2F,Kitchenette,单向:另一侧解锁,2F平台,茶水间
+2F,Kitchenette,2F,Office,,茶水间,办公室
+2F,Office,2F,Records Room,,办公室,病历室
+2F,Chairman's Office Lounge,2F,Chairman's Office,,理事长会客室,理事长办公室
+2F,Chairman's Office,3F,Attic Storage,梯子(从上方放下),理事长办公室,阁楼储藏间
+2F,Nurses' Corridor,2F,Nurses' Station,,护士走廊,护士站
+2F,Nurses' Corridor,2F,Prep Room,,护士走廊,准备室
+2F,Nurses' Corridor,2F,Room 201,天使钥匙(Cherub Key),护士走廊,201病房(存档)
+2F,Nurses' Corridor,2F,Room 202,,护士走廊,202病房
+2F,Nurses' Corridor,2F,Room 203,,护士走廊,203病房(起点)
+2F,Nurses' Station,2F,Prep Room,,护士站,准备室
+2F,Conference Room,2F,Conference Room Entry,,会议室,会议室前厅
+2F,Conference Room,2F,Research Lab,,会议室,研究实验室
+2F,Conference Room Entry,2F,Locker Room,,会议室前厅,更衣室
+2F,Lead Researcher's Office Lounge,2F,Lead Researcher's Office,,首席研究员会客室,首席研究员办公室
+3F,Attic,3F,Attic Lounge,,阁楼,阁楼休息室
+3F,Attic,3F,Attic Stairway,,阁楼,阁楼楼梯通道
+3F,Attic Lounge,3F,Connecting Passage,,阁楼休息室,连接通道
+3F,Connecting Passage,3F,Medical Supply Room,,连接通道,医疗物资室
+3F,Attic Stairway,3F,Attic Storage,,阁楼楼梯通道,阁楼储藏间
+3F,Lounge,3F,Director's Office,,休息室,院长办公室
+3F,Lounge,3F,Meeting Room,,休息室,会面室
+3F,Director's Office,3F,Meeting Room,,院长办公室,会面室
+3F,Director's Office,3F,Elevator Passage,画后拉杆(机关门),院长办公室,电梯通道
+3F,Elevator Passage,3F,Victor's Private Office,,电梯通道,维克多私人办公室
+B1,'L' Passage,B1,Construction Storage,,L形通道,工程仓库
+B1,'L' Passage,B1,Furnace,接头插件Joint Plug,L形通道,焚化炉
+B1,Boiler Room,B1,Central Passage,接头插件,锅炉房,中央通道
+B1,Boiler Room,B1,Fuel Storage,,锅炉房,燃料库
+B1,Bunkroom,B1,Central Passage,接头插件,宿舍,中央通道
+B1,Central Passage,B1,Elevator Passage,,中央通道,电梯通道
+B1,Central Passage,B1,Furnace,,中央通道,焚化炉
+B1,Central Passage,B1,Security Room,,中央通道,安保室(存档)
+B1,Collection Pipe,B1,Collection Pool,,收集管道,收集池
+B1,Collection Pool,B1,Furnace,,收集池,焚化炉
+B1,Collection Pool,B1,Ventilation Passage,两个接头插件,收集池,通风通道
+B1,Construction Storage,B1,Inspection,接头插件,工程仓库,检验间
+B1,Construction Storage,B1,Service Passage,,工程仓库,维修通道
+B1,Elevator Passage,B1,Fuel Storage,接头插件,电梯通道,燃料库
+B1,Furnace,B1,Holding Cells,,焚化炉,拘禁牢房
+B1,Holding Cells,B1,Workshop,接头插件,拘禁牢房,工作间
+B1,Inspection,B1,Processing,,检验间,处理间
+B1,Processing,B1,Processing Office,接头插件,处理间,处理办公室
+B1,Processing,B1,Ventilation Passage,接头插件,处理间,通风通道
+B1,Service Passage,B1,Workshop,,维修通道,工作间
+B1,Ventilation Passage,B1,Ventilation Tunnel,,通风通道,通风隧道
