@@ -11,7 +11,7 @@ Colby College 计算机科学专业（辅修哲学），2028 年 5 月毕业。
 
 | 作品 | 引擎 | 类型 | 年份 |
 | --- | --- | --- | --- |
-| [《生化危机9》关卡反拆与白盒复刻](level-design/01-re9-breakdown/) | UE5 | 关卡反拆 + 白盒 | 2026 |
+| [《生化危机9》疗养院关卡反拆与白盒复刻](level-design/01-re9-breakdown/) | UE5 / Unity | 关卡反拆 + 数据驱动白盒 | 2026 |
 | [《耻辱》风格沉浸式模拟关卡白盒](level-design/02-dishonored-style/) | Unity | 原创关卡白盒 | 2026 |
 | [《生化危机》风格生存恐怖关卡白盒](level-design/03-re-style/) | Godot | 原创关卡白盒 | 2026 |
 
