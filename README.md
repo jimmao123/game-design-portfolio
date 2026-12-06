@@ -26,7 +26,7 @@ Colby College 计算机科学专业（辅修哲学），2028 年 5 月毕业。
 
 | 作品 | 引擎 / 技术 | 说明 |
 | --- | --- | --- |
-| [像素风 2D RPG《猎魔人》](game-dev/witcher-2d-rpg/) | Unity | 独立开发；区域地图、主线与支线任务、多结局 |
+| [像素风剧情 RPG《猎魔人冒险录》](game-dev/witcher-2d-rpg/) | Unity 6 | 独立开发；第一章可通关：调查决定 Boss 杀 / 救，三个结局；9 区地图逐轮精修，AI 盲测工具 |
 | [篮球经理游戏《NBA经理生涯》](https://activity-static.hupu.com/shaper/published/app_0409f6c93d/index.html?night=1) | Web | 已在虎扑上线，累计游玩 10 万+ |
 | [《西部枪手》Western Gunner](https://korob-i.itch.io/western-gunner) | Unity | 三人团队，三天内完成；发布于 itch.io |
 
